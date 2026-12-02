@@ -1,0 +1,347 @@
+{
+  "schema_version": 3,
+  "app": {
+    "work_root": "D:/ShipmentWork",
+    "single_instance": true,
+    "app_version": "3.0.0"
+  },
+  "merge": {
+    "log_dir": "D:/merge_log",
+    "retention_days": 15,
+    "auto_export_boxes": 0,
+    "auto_check_prev_days": 1,
+    "special_mode_default": 1,
+    "legacy_normal_mode_visible": 0,
+    "ignore_box_format": 1,
+    "unify_version_when_ignore_box": 1,
+    "ignore_sn_format": 1,
+    "check_duplicates": 0,
+    "summary_format_is_csv": 1,
+    "classify_by_header": 1,
+    "read_box_and_version": 0,
+    "export_by_version": 0,
+    "source_dir": "/Volumes/10.10.86.11/M2177/07.整轴出货数据",
+    "source_subdirs": [
+      "Hinge-4346",
+      "Hinge-4471",
+      "Hinge-4472"
+    ],
+    "force_merge_on_gap": 1,
+    "backup_dir": "/Volumes/10.10.86.11/M2177/03.QE/Merged_Log_Database"
+  },
+  "stack": {
+    "vendor_site_code": "AMHU",
+    "target_site_code": "IPLH",
+    "station_type": "AOI",
+    "decimal_places": 3,
+    "sn_column": "SN",
+    "time_column": "Onekey_Open Test End Time",
+    "timezone": "Asia/Shanghai",
+    "output_suffix": "_stack_output.csv",
+    "default_spec_min": 13.0,
+    "default_spec_max": 15.0,
+    "sn_validation": {
+      "enabled": true,
+      "required_prefix": "CYV",
+      "required_length": 48
+    },
+    "items": [
+      {
+        "enabled": true,
+        "output": "FAI112.4",
+        "operation": "direct",
+        "inputs": [
+          "FAI112-4"
+        ],
+        "spec_check": true
+      },
+      {
+        "enabled": true,
+        "output": "FAI112.3",
+        "operation": "direct",
+        "inputs": [
+          "FAI112-3"
+        ],
+        "spec_check": true
+      },
+      {
+        "enabled": true,
+        "output": "FAI112.2",
+        "operation": "direct",
+        "inputs": [
+          "FAI112-2"
+        ],
+        "spec_check": true
+      },
+      {
+        "enabled": true,
+        "output": "FAI112.1",
+        "operation": "direct",
+        "inputs": [
+          "FAI112-1"
+        ],
+        "spec_check": true
+      },
+      {
+        "enabled": true,
+        "output": "FAI112_1/4",
+        "operation": "abs_diff",
+        "inputs": [
+          "FAI112-4",
+          "FAI112-1"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "Ave(FAI112_1+112_4)",
+        "operation": "average",
+        "inputs": [
+          "FAI112-4",
+          "FAI112-1"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI115.1.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI115-1"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI115.2.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI115-2"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI115.3.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI115-3"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI115.4.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI115-4"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI116.1.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI116-1"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI116.2.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI116-2"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI116.3.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI116-3"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI116.4.20N",
+        "operation": "average",
+        "inputs": [
+          "FAI116-4"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI 7_3_CV2",
+        "operation": "average",
+        "inputs": [
+          "FAI 7_3_CV2 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI122.1",
+        "operation": "average",
+        "inputs": [
+          "FAI122_1"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P1",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_1 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P2",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_2 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P3",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_3 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P4",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_4 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P5",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_5 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P6",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_6 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P7",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_7 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P8",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_8 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P9",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_9 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P10",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_10 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P11",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_11 Free"
+        ],
+        "spec_check": false
+      },
+      {
+        "enabled": true,
+        "output": "FAI035_SW_P12",
+        "operation": "direct",
+        "inputs": [
+          "FAI 35_12 Free"
+        ],
+        "spec_check": false
+      }
+    ],
+    "last_build": "RAMP",
+    "last_config": "AH-AMP1-A2-CSV18",
+    "stop_on_row_error": true
+  },
+  "upload": {
+    "serin_executable": "C:/Tools/serin.exe",
+    "server_url": "http://localhost:8080",
+    "upload_patterns": [
+      "*.zip"
+    ],
+    "success_dir_name": "_success",
+    "diagnose_required": true,
+    "upload_timeout_seconds": 1800,
+    "diagnose_timeout_seconds": 300,
+    "retry_count": 2,
+    "retry_backoff_seconds": [
+      10,
+      30
+    ],
+    "last_group": "X5181 - INSIGHTACORN",
+    "groups": [
+      {
+        "name": "X5181 - INSIGHTACORN",
+        "project": "X5181",
+        "site": "INSIGHTACORN",
+        "last_upload_path": ""
+      }
+    ]
+  },
+  "pipeline": {
+    "default_mode": "auto",
+    "auto_confirm": true,
+    "default_lookback_hours": 24,
+    "data_csv_name": "DATA.csv",
+    "data_zip_name": "DATA.zip",
+    "stage_timeout_seconds": {
+      "merge": 7200,
+      "stack": 3600,
+      "pack": 600,
+      "upload": 1800
+    },
+    "keep_runs_days": 30
+  }
+}
